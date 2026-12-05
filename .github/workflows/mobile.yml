@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-15]
+        os: [ubuntu-24.04]
     steps:
       - name: Checkout
         uses: actions/checkout@main
@@ -54,11 +54,11 @@ jobs:
 
       - name: Compile (Android)
         if: startsWith(matrix.os, 'ubuntu')
-        run: haxelib run lime build android -D ${{ inputs.buildFlags }}
+        run: haxelib run lime build android
 
       - name: Compile (iOS)
         if: startsWith(matrix.os, 'macos')
-        run: haxelib run lime build ios -nosign -D ${{ inputs.buildFlags }}
+        run: haxelib run lime build ios -nosign
 
       - name: Make Ipa
         if: startsWith(matrix.os, 'macos')
