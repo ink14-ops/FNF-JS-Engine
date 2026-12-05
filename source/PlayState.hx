@@ -5288,8 +5288,42 @@ class PlayState extends MusicBeatState
 		strumsHeld = holdArray;
 		strumHeldAmount = strumsHeld.filter(function(value) return value).length;
 
+		// Mobile fallback: poll hitbox/vpad buttons directly (fixes touch not registering on some builds)
+		if (mobile.MobileControls.enabled && mobileControls != null)
+		{
+			var mb:Array<mobile.flixel.FlxButton> = null;
+			if (mobile.MobileControls.mode == "Hitbox" && mobileControls.hitbox != null)
+				mb = mobileControls.hitbox.hints;
+			else if (mobileControls.virtualPad != null)
+				mb = [mobileControls.virtualPad.buttonLeft, mobileControls.virtualPad.buttonDown, mobileControls.virtualPad.buttonUp, mobileControls.virtualPad.buttonRight];
+			if (mb != null)
+			{
+				for (i in 0...4)
+				{
+					var btn = mb[i];
+					if (btn == null) continue;
+					if (btn.justPressed) pressArray[i] = true;
+					if (btn.pressed) holdArray[i] = true;
+					if (btn.justReleased) releaseArray[i] = true;
+					#if FLX_TOUCH
+					for (touch in FlxG.touches.list)
+					{
+						var cam = (btn.cameras != null && btn.cameras.length > 0) ? btn.cameras[0] : btn.camera;
+						if (touch.overlaps(btn, cam))
+						{
+							holdArray[i] = true;
+							if (touch.justPressed) pressArray[i] = true;
+						}
+					}
+					#end
+				}
+				strumsHeld = holdArray;
+				strumHeldAmount = strumsHeld.filter(function(value) return value).length;
+			}
+		}
+
 		// TO DO: Find a better way to handle controller inputs, this should work for now
-		if(ClientPrefs.controllerMode)
+		if(ClientPrefs.controllerMode || mobile.MobileControls.enabled)
 		{
 			if(pressArray.contains(true))
 			{
@@ -5338,7 +5372,7 @@ class PlayState extends MusicBeatState
 		}
 
 		// TO DO: Find a better way to handle controller inputs, this should work for now
-		if(ClientPrefs.controllerMode || strumsBlocked.contains(true))
+		if(ClientPrefs.controllerMode || mobile.MobileControls.enabled || strumsBlocked.contains(true))
 		{
 			if(releaseArray.contains(true))
 			{
