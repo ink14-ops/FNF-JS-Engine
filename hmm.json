@@ -4,21 +4,21 @@
       "name": "lime",
       "type": "git",
       "dir": null,
-      "ref": "5371c425b03db8f945478455b675bbeebdd8b7a8",
+      "ref": "80156e9cc638d5bdf4a8c9d336e910b0919fc21a",
       "url": "https://github.com/th2l-devs/lime"
     },
     {
       "name": "openfl",
       "type": "git",
       "dir": null,
-      "ref": null,
+      "ref": "6160e49a7da61fd8b3f83f1b70f76f07567ad4c7",
       "url": "https://github.com/th2l-devs/openfl"
     },
     {
       "name": "flixel",
       "type": "git",
       "dir": null,
-      "ref": null,
+      "ref": "43e3b1024e822c497e40d46176173df0e8d7f8a1",
       "url": "https://github.com/JS-Engine-things/flixel-JS-Engine"
     },
     {
@@ -40,7 +40,7 @@
       "name": "hxcpp",
       "type": "git",
       "dir": null,
-      "ref": null,
+      "ref": "29a97b1f775898f8184926cf22bf8890091a219e",
       "url": "https://github.com/th2l-devs/hxcpp"
     },
     {
@@ -65,7 +65,7 @@
       "ref": "768740a56b26aa0c072720e0d1236b94afe68e3e",
       "url": "https://github.com/Dot-Stuff/flxanimate"
     },
-   {
+    {
       "name": "hxdiscord_rpc",
       "type": "haxelib",
       "version": null
@@ -84,7 +84,7 @@
       "name": "linc_luajit",
       "type": "git",
       "dir": null,
-      "ref": "master",
+      "ref": "6b283d7cf7a2bb8c62d2b6ed52ceee497b634b9f",
       "url": "https://github.com/th2l-devs/linc_luajit"
     },
     {
@@ -104,8 +104,8 @@
     {
       "name": "away3d",
       "type": "git",
-      "dir":  null,
-      "ref": "master",
+      "dir": null,
+      "ref": "14dcdbc2af0a7efb31a055529199e4d1d7534f8e",
       "url": "https://github.com/moxie-coder/away3d"
     }
   ]
