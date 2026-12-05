@@ -5292,12 +5292,13 @@ class PlayState extends MusicBeatState
 		if (mobile.MobileControls.enabled && mobileControls != null)
 		{
 			var mb:Array<mobile.flixel.FlxButton> = null;
-			if (mobile.MobileControls.mode == "Hitbox" && mobileControls.hitbox != null)
+			if (mobileControls.hitbox != null && mobile.MobileControls.mode == "Hitbox")
 				mb = mobileControls.hitbox.hints;
 			else if (mobileControls.virtualPad != null)
 				mb = [mobileControls.virtualPad.buttonLeft, mobileControls.virtualPad.buttonDown, mobileControls.virtualPad.buttonUp, mobileControls.virtualPad.buttonRight];
 			if (mb != null)
 			{
+				var prevHeld:Array<Bool> = [for (i in 0...4) holdArray[i]];
 				for (i in 0...4)
 				{
 					var btn = mb[i];
@@ -5309,13 +5310,41 @@ class PlayState extends MusicBeatState
 					for (touch in FlxG.touches.list)
 					{
 						var cam = (btn.cameras != null && btn.cameras.length > 0) ? btn.cameras[0] : btn.camera;
-						if (touch.overlaps(btn, cam))
+						var over:Bool = false;
+						try { over = touch.overlaps(btn, cam); } catch(e:Dynamic) { over = false; }
+						if (over)
 						{
 							holdArray[i] = true;
 							if (touch.justPressed) pressArray[i] = true;
 						}
 					}
 					#end
+				}
+				// Screen-lane fallback for Hitbox (robust if button touch is broken)
+				if (mobile.MobileControls.mode == "Hitbox")
+				{
+					#if FLX_TOUCH
+					var laneW:Float = FlxG.width / 4;
+					for (touch in FlxG.touches.list)
+					{
+						var tx:Float = touch.screenX;
+						var ty:Float = touch.screenY;
+						for (i in 0...4)
+						{
+							var x0:Float = i * laneW;
+							var x1:Float = (i == 3) ? FlxG.width : (i + 1) * laneW;
+							if (tx >= x0 && tx < x1 && ty >= 0 && ty <= FlxG.height)
+							{
+								holdArray[i] = true;
+								if (touch.justPressed) pressArray[i] = true;
+							}
+						}
+					}
+					#end
+				}
+				for (i in 0...4)
+				{
+					if (!holdArray[i] && prevHeld[i]) releaseArray[i] = true;
 				}
 				strumsHeld = holdArray;
 				strumHeldAmount = strumsHeld.filter(function(value) return value).length;
